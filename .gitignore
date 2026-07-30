@@ -1,0 +1,35 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+venv_new/
+.venv/
+env/
+
+# ── Secrets ──
+.env
+.env.*
+!.env.example
+
+# ── Editor / tooling ──
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ── Docs nội bộ (giữ local, không push) ──
+PLAN.md
+KIEN_TRUC_DU_AN.md
+HUONG_DAN_FIX.md
+HUONG_DAN_UPDATE_REPO.md
+LICH_SU_TRO_CHUYEN.md
+TAI_LIEU_TONG_HOP.md
+
+# ── Asset / tài liệu cá nhân không dùng trong site ──
+2.png
+image.png
+CV_LeQuocAn_AI.pdf
+cv_quoc_an_md.md
+portfolio_lequocan_backup_en.html

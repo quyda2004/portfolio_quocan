@@ -1,0 +1,17 @@
+services:
+  backend:
+    build: ./backend
+    image: quocan071/portfolio-backend:latest
+    env_file: .env
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    image: quocan071/portfolio-nginx:latest
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Quoc An — AI Engineer</title>
+<meta name="description" content="Final-year Data Science student at VNU-HCM. Specializing in RAG architectures, LLM Agents, and production AI deployment. Building scalable, reliable AI systems that ship to production.">
+<meta name="theme-color" content="#f4faff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  /* Light water palette — mệnh Thủy — bright & professional */
+  --bg:        #f4faff;
+  --bg2:       #eaf4fc;
+  --bg3:       #ddeef8;
+  --surface:   rgba(14, 165, 233, 0.06);
+  --surface2:  rgba(14, 165, 233, 0.12);
+  --border:    rgba(14, 165, 233, 0.16);
+  --border2:   rgba(14, 165, 233, 0.42);
+
+  --gold:      #0ea5e9;
+  --gold2:     #38bdf8;
+  --cream:     #0d1f35;
+  --cream2:    #1a3a58;
+
+  --text:      #1a3a58;
+  --text2:     #3d6480;
+  --text3:     #7aa0b8;
+  --text4:     #b8d4e4;
+
+  --accent:    #0ea5e9;
+  --accent2:   #0284c7;
+
+  --grad:      linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+  --grad-text: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01', 'ss02';
+}
+
+/* Subtle paper-grain texture overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.10  0 0 0 0 0.28  0 0 0 0 0.55  0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+body > * { position: relative; z-index: 1; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #b8d4e4; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #7aa0b8; }
+
+::selection { background: var(--gold); color: var(--bg); }
+
+/* Display font for headlines */
+.serif { font-family: 'Fraunces', 'Georgia', serif; font-weight: 600; letter-spacing: -0.02em; }
+
+/* ──────────── NAV ──────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 56px; height: 72px;
+  background: rgba(244, 250, 255, 0.88);
+  backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid var(--border);
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none; color: var(--text);
+}
+.nav-logo {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--grad);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 14px; font-weight: 700; color: var(--bg);
+  letter-spacing: -0.5px;
+}
+.nav-name {
+  font-family: 'Fraunces', serif;
+  font-size: 17px; font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-size: 13px; font-weight: 500; color: var(--text2);
+  text-decoration: none; transition: color .25s;
+  letter-spacing: 0.01em;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--gold2); }
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.nav-lang {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 500; color: var(--text2);
+  padding: 6px 12px; border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* ──────────── LAYOUT ──────────── */
+.section { position: relative; padding: 110px 0; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 56px; }
+
+.sec-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 18px;
+}
+.sec-eyebrow::before {
+  content: ''; width: 28px; height: 1px;
+  background: var(--gold);
+}
+.sec-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 600; line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--cream);
+  margin-bottom: 16px;
+}
+.sec-sub {
+  font-size: 16px; color: var(--text2);
+  max-width: 620px; line-height: 1.75;
+}
+
+.fade { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.fade.in { opacity: 1; transform: translateY(0); }
+
+/* ──────────────────────────────────────
+   HERO
+────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 0 80px;
+  overflow: hidden;
+}
+.hero-glow {
+  position: absolute;
+  width: 900px; height: 900px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(56,189,248,0.10) 0%, rgba(56,189,248,0.04) 35%, transparent 70%);
+  top: 40%; left: 60%; transform: translate(-50%, -50%);
+  pointer-events: none; filter: blur(20px);
+}
+.hero-inner {
+  display: grid; grid-template-columns: 1fr 380px;
+  gap: 90px; align-items: center;
+}
+.hero-loc {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--text2);
+  margin-bottom: 28px; letter-spacing: 0.01em;
+}
+.hero-loc .dot {
+  width: 7px; height: 7px; background: #6ee7b7;
+  border-radius: 50%; animation: blink 2.4s infinite;
+  box-shadow: 0 0 8px rgba(110, 231, 183, 0.6);
+}
+@keyframes blink { 0%, 100% { opacity: 1 } 50% { opacity: 0.4 } }
+
+.hero-name {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(54px, 8vw, 96px);
+  font-weight: 600; line-height: 1.0;
+  letter-spacing: -0.035em;
+  color: var(--cream);
+  margin-bottom: 16px;
+}
+.hero-name .accent {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 500;
+}
+.hero-role {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 28px;
+  letter-spacing: -0.015em;
+}
+.hero-role .at { color: var(--gold); font-style: italic; }
+.hero-desc {
+  font-size: 16px; color: var(--text2);
+  line-height: 1.85; max-width: 540px;
+  margin-bottom: 36px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--grad);
+  color: var(--bg);
+  font-size: 14px; font-weight: 600;
+  padding: 14px 26px; border-radius: 999px;
+  text-decoration: none;
+  transition: transform .25s, box-shadow .25s, opacity .25s;
+  letter-spacing: 0.01em;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(56, 189, 248, 0.28);
+}
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent;
+  color: var(--cream);
+  font-size: 14px; font-weight: 500;
+  padding: 13px 24px; border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid var(--border2);
+  transition: background .25s, border-color .25s, transform .25s;
+  letter-spacing: 0.01em;
+}
+.btn-ghost:hover { background: var(--surface2); border-color: var(--gold); transform: translateY(-2px); }
+
+.btn-chat {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 500;
+  color: var(--gold2); text-decoration: none;
+  padding: 8px 0;
+  margin-top: 18px;
+  border-bottom: 1px dashed var(--border2);
+  width: fit-content;
+  transition: color .25s, border-color .25s;
+}
+.btn-chat:hover { color: var(--cream); border-color: var(--gold); }
+.btn-chat .spark { animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1) } 50% { opacity: 0.6; transform: scale(1.1) } }
+
+/* Hero stats below CTA */
+.hero-stats {
+  display: flex; gap: 56px;
+  margin-top: 56px;
+  padding-top: 36px;
+  border-top: 1px solid var(--border);
+}
+.stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 44px; font-weight: 600;
+  color: var(--cream);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.stat-num .plus { color: var(--gold); font-style: italic; }
+.stat-lbl {
+  font-size: 12px; color: var(--text3);
+  margin-top: 6px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Avatar card right side */
+.hero-card {
+  background: linear-gradient(180deg, rgba(224,242,254,0.04) 0%, rgba(224,242,254,0.015) 100%);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 44px 32px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.10) 0%, transparent 60%);
+  pointer-events: none;
+}
+.avatar-wrap {
+  width: 140px; height: 140px;
+  margin: 0 auto 24px;
+  position: relative;
+}
+.avatar-ring {
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(from 120deg, var(--gold), transparent 40%, var(--gold2) 70%, var(--gold));
+  animation: spin 14s linear infinite;
+}
+.avatar-ring::after {
+  content: '';
+  position: absolute; inset: 4px;
+  border-radius: 50%;
+  background: var(--bg2);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.avatar-inner {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 44px; font-weight: 600;
+  color: var(--bg);
+  letter-spacing: -0.04em;
+  z-index: 1;
+}
+.hero-card-name {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-bottom: 4px;
+  color: var(--cream);
+}
+.hero-card-role {
+  font-size: 13px; color: var(--gold2);
+  font-weight: 500;
+  margin-bottom: 22px;
+  letter-spacing: 0.02em;
+}
+.hero-card-loc {
+  font-size: 12px;
+  color: var(--text3);
+  margin-bottom: 22px;
+}
+.social-row {
+  display: flex; gap: 10px; justify-content: center;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.social-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  color: var(--text2);
+  transition: background .25s, border-color .25s, transform .25s, color .25s;
+}
+.social-btn:hover {
+  background: var(--surface2);
+  border-color: var(--gold);
+  color: var(--gold2);
+  transform: translateY(-2px);
+}
+.social-btn svg { width: 18px; height: 18px; }
+
+/* ──────────────────────────────────────
+   ABOUT
+────────────────────────────────────── */
+#about { background: linear-gradient(180deg, transparent 0%, rgba(56,189,248,0.025) 50%, transparent 100%); }
+.about-text {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(24px, 3.2vw, 38px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  max-width: 920px;
+  margin-bottom: 72px;
+}
+.about-text .accent {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.core-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.core-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  transition: background .3s, border-color .3s, transform .3s;
+}
+.core-card:hover {
+  background: var(--surface2);
+  border-color: var(--border2);
+  transform: translateY(-4px);
+}
+.core-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 19px; font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-bottom: 10px;
+  color: var(--cream);
+}
+.core-card p {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+.info-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 36px;
+}
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px 28px;
+}
+.info-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-bottom: 18px;
+  color: var(--cream);
+}
+.edu-item { margin-bottom: 14px; }
+.edu-item:last-child { margin-bottom: 0; }
+.edu-name {
+  font-size: 15px; font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 3px;
+}
+.edu-sub {
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 2px;
+}
+.edu-year {
+  font-size: 12px;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+.gpa-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(56,189,248,0.10);
+  border: 1px solid rgba(56,189,248,0.28);
+  color: var(--gold2);
+  font-size: 12px; font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.interest-list {
+  list-style: none;
+  display: flex; flex-direction: column;
+  gap: 10px;
+}
+.interest-list li {
+  font-size: 14px;
+  color: var(--text2);
+  padding-left: 22px;
+  position: relative;
+  line-height: 1.6;
+}
+.interest-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 9px;
+  width: 12px; height: 1px;
+  background: var(--gold);
+}
+
+/* ──────────────────────────────────────
+   EXPERIENCE
+────────────────────────────────────── */
+.exp-head { margin-bottom: 64px; max-width: 720px; }
+.timeline {
+  position: relative;
+  padding-left: 28px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 14px; bottom: 14px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--gold) 0%, rgba(56,189,248,0.1) 100%);
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 40px;
+}
+.tl-item:last-child { margin-bottom: 0; }
+.tl-dot {
+  position: absolute;
+  left: -33px; top: 14px;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(56,189,248,0.15), 0 0 14px rgba(56,189,248,0.5);
+}
+.tl-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  transition: background .3s, border-color .3s;
+}
+.tl-card:hover { background: var(--surface2); border-color: var(--border2); }
+.tl-head {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.tl-role {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+.tl-co {
+  font-size: 14px;
+  color: var(--gold2);
+  font-weight: 500;
+}
+.tl-badge {
+  font-size: 12px;
+  color: var(--text3);
+  background: rgba(224,242,254,0.04);
+  padding: 6px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+.tl-focus {
+  font-size: 13px;
+  color: var(--text3);
+  font-style: italic;
+  margin-bottom: 18px;
+}
+.tl-desc {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+.tl-desc strong { color: var(--cream); font-weight: 600; }
+.tl-list {
+  list-style: none;
+  margin-bottom: 20px;
+  display: flex; flex-direction: column;
+  gap: 10px;
+}
+.tl-list li {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.75;
+  padding-left: 22px;
+  position: relative;
+}
+.tl-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 11px;
+  width: 12px; height: 1px;
+  background: var(--gold);
+}
+.tl-list li strong { color: var(--cream); font-weight: 600; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(56,189,248,0.06);
+  border: 1px solid rgba(56,189,248,0.18);
+  color: var(--gold2);
+  letter-spacing: 0.01em;
+}
+
+/* sub-roles nested */
+.sub-roles {
+  list-style: none;
+  margin-top: 18px;
+  display: flex; flex-direction: column;
+  gap: 18px;
+  padding-left: 16px;
+  border-left: 1px dashed var(--border2);
+}
+.sub-role-title {
+  font-family: 'Fraunces', serif;
+  font-size: 16px; font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+.sub-role-period {
+  font-size: 12px;
+  color: var(--text3);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+.sub-role-desc {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+/* ──────────────────────────────────────
+   ACHIEVEMENTS
+────────────────────────────────────── */
+#achievements { background: linear-gradient(180deg, transparent 0%, rgba(56,189,248,0.025) 50%, transparent 100%); }
+.ach-head { margin-bottom: 64px; max-width: 720px; }
+.ach-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.ach-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 36px 30px;
+  transition: background .3s, border-color .3s, transform .3s;
+}
+.ach-card:hover {
+  background: var(--surface2);
+  border-color: var(--border2);
+  transform: translateY(-4px);
+}
+.ach-num {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(36px, 4.5vw, 52px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.ach-title {
+  font-family: 'Fraunces', serif;
+  font-size: 17px; font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.ach-desc {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+/* ──────────────────────────────────────
+   PROJECTS
+────────────────────────────────────── */
+.proj-head { margin-bottom: 64px; max-width: 720px; }
+.proj-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.proj-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: background .3s, border-color .3s, transform .3s;
+  display: flex; flex-direction: column;
+}
+.proj-card:hover {
+  background: var(--surface2);
+  border-color: var(--border2);
+  transform: translateY(-4px);
+}
+.proj-head-row {
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.proj-name {
+  font-family: 'Fraunces', serif;
+  font-size: 19px; font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--cream);
+  line-height: 1.3;
+}
+.proj-date {
+  font-size: 11px; font-weight: 500;
+  color: var(--gold2);
+  background: rgba(56,189,248,0.08);
+  border: 1px solid rgba(56,189,248,0.20);
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+.proj-tagline {
+  font-size: 13px;
+  color: var(--gold);
+  font-style: italic;
+  margin-bottom: 18px;
+  line-height: 1.55;
+}
+.proj-list {
+  list-style: none;
+  flex: 1;
+  margin-bottom: 22px;
+  display: flex; flex-direction: column;
+  gap: 9px;
+}
+.proj-list li {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.7;
+  padding-left: 20px;
+  position: relative;
+}
+.proj-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 9px;
+  width: 11px; height: 1px;
+  background: var(--gold);
+}
+.proj-list li strong { color: var(--cream); font-weight: 600; }
+
+/* ──────────────────────────────────────
+   LEADERSHIP / SKILLS
+────────────────────────────────────── */
+#skills { background: linear-gradient(180deg, transparent 0%, rgba(56,189,248,0.025) 50%, transparent 100%); }
+.skills-head { margin-bottom: 64px; max-width: 720px; }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.skill-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 26px;
+  transition: background .3s, border-color .3s, transform .3s;
+}
+.skill-card:hover {
+  background: var(--surface2);
+  border-color: var(--border2);
+  transform: translateY(-3px);
+}
+.skill-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 17px; font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin-bottom: 16px;
+}
+.skill-list {
+  list-style: none;
+  display: flex; flex-direction: column;
+  gap: 8px;
+}
+.skill-list li {
+  font-size: 13px;
+  color: var(--text2);
+  padding-left: 18px;
+  position: relative;
+  line-height: 1.6;
+}
+.skill-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 9px;
+  width: 10px; height: 1px;
+  background: var(--gold);
+}
+
+/* ──────────────────────────────────────
+   CONTACT
+────────────────────────────────────── */
+.contact-head { margin-bottom: 64px; max-width: 720px; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 32px;
+  text-decoration: none;
+  color: inherit;
+  display: flex; flex-direction: column;
+  transition: background .3s, border-color .3s, transform .3s;
+}
+.contact-card:hover {
+  background: var(--surface2);
+  border-color: var(--border2);
+  transform: translateY(-4px);
+}
+.contact-card.featured {
+  background: linear-gradient(135deg, rgba(56,189,248,0.10) 0%, rgba(56,189,248,0.03) 100%);
+  border-color: rgba(56,189,248,0.25);
+}
+.contact-title {
+  font-family: 'Fraunces', serif;
+  font-size: 19px; font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+.contact-desc {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  flex: 1;
+}
+.contact-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600;
+  color: var(--gold2);
+  text-decoration: none;
+  width: fit-content;
+  padding: 8px 0;
+  border-bottom: 1px solid transparent;
+  transition: color .25s, border-color .25s;
+}
+.contact-link:hover {
+  color: var(--cream);
+  border-color: var(--gold);
+}
+.contact-link svg { width: 14px; height: 14px; }
+
+/* ──────────────────────────────────────
+   AI CHAT WIDGET (floating)
+────────────────────────────────────── */
+.chat-fab {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  z-index: 998;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: var(--grad);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--bg);
+  box-shadow: 0 12px 32px rgba(56,189,248,0.4), 0 0 0 0 rgba(56,189,248,0.5);
+  transition: transform .3s, box-shadow .3s;
+  animation: fabPulse 3s infinite;
+}
+@keyframes fabPulse {
+  0% { box-shadow: 0 12px 32px rgba(56,189,248,0.4), 0 0 0 0 rgba(56,189,248,0.45); }
+  70% { box-shadow: 0 12px 32px rgba(56,189,248,0.4), 0 0 0 18px rgba(56,189,248,0); }
+  100% { box-shadow: 0 12px 32px rgba(56,189,248,0.4), 0 0 0 0 rgba(56,189,248,0); }
+}
+.chat-fab:hover { transform: scale(1.08); }
+.chat-fab svg { width: 26px; height: 26px; }
+
+.chat-panel {
+  position: fixed;
+  bottom: 100px; right: 28px;
+  z-index: 997;
+  width: 380px;
+  max-width: calc(100vw - 56px);
+  height: 540px;
+  max-height: calc(100vh - 140px);
+  background: linear-gradient(180deg, #f4faff 0%, #eaf4fc 100%);
+  border: 1px solid var(--border2);
+  border-radius: 24px;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(14,165,233,0.15), 0 4px 24px rgba(0,0,0,0.08);
+  transform: translateY(20px) scale(0.96);
+  opacity: 0;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s;
+}
+.chat-panel.open {
+  display: flex;
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+.chat-header {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(56,189,248,0.04);
+}
+.chat-title-row {
+  display: flex; align-items: center; gap: 12px;
+}
+.chat-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--grad);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--bg);
+}
+.chat-title {
+  font-family: 'Fraunces', serif;
+  font-size: 16px; font-weight: 600;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.chat-sub {
+  font-size: 11px;
+  color: var(--gold2);
+  margin-top: 2px;
+  display: flex; align-items: center; gap: 6px;
+}
+.chat-sub .live {
+  width: 6px; height: 6px;
+  background: #6ee7b7;
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+.lang-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.lang-toggle button {
+  background: transparent;
+  color: var(--text3);
+  border: none;
+  padding: 4px 9px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.lang-toggle button.active {
+  background: var(--gold2);
+  color: var(--bg);
+}
+.lang-toggle button:hover:not(.active) {
+  color: var(--cream);
+  background: rgba(255,255,255,0.04);
+}
+
+/* ── i18n Approach B: duplicate spans + CSS toggle ── */
+body:not(.lang-vi) [data-lang="vi"] { display: none !important; }
+body.lang-vi [data-lang="en"]        { display: none !important; }
+
+/* Navbar lang toggle — bên trái cạnh logo */
+.nav-lang-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-left: 14px;
+}
+.nav-lang-toggle button {
+  background: transparent;
+  color: var(--text3);
+  border: none;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.nav-lang-toggle button.active {
+  background: var(--gold2);
+  color: var(--bg);
+}
+.nav-lang-toggle button:hover:not(.active) {
+  color: var(--cream);
+  background: rgba(255,255,255,0.04);
+}
+
+.chat-close {
+  background: transparent;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  transition: background .2s, color .2s;
+}
+.chat-close:hover { background: var(--surface); color: var(--cream); }
+.chat-close svg { width: 18px; height: 18px; }
+
+.chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px;
+  display: flex; flex-direction: column;
+  gap: 14px;
+}
+.chat-msg {
+  max-width: 86%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  word-wrap: break-word;
+}
+.chat-msg.bot {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  align-self: flex-start;
+  border-bottom-left-radius: 6px;
+}
+.chat-msg.bot p { margin: 0 0 6px; }
+.chat-msg.bot p:last-child { margin-bottom: 0; }
+.chat-msg.bot ul, .chat-msg.bot ol { margin: 4px 0 6px 16px; padding: 0; }
+.chat-msg.bot li { margin-bottom: 2px; }
+.chat-msg.bot strong { color: var(--gold); }
+.chat-msg.bot code { background: var(--surface); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+.chat-msg.user {
+  background: var(--grad);
+  color: var(--bg);
+  align-self: flex-end;
+  border-bottom-right-radius: 6px;
+  font-weight: 500;
+}
+.chat-suggestions {
+  padding: 0 22px 12px;
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.chat-suggest {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  font-size: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+  font-family: inherit;
+}
+.chat-suggest:hover {
+  background: var(--surface2);
+  border-color: var(--gold);
+  color: var(--cream);
+}
+.chat-input-row {
+  padding: 16px 18px;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 10px;
+  background: var(--bg2);
+}
+.chat-input {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 11px 18px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .25s, background .25s;
+}
+.chat-input:focus { border-color: var(--gold); background: var(--surface2); }
+.chat-input::placeholder { color: var(--text3); }
+.chat-send {
+  background: var(--grad);
+  border: none;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  color: var(--bg);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .2s, opacity .2s;
+}
+.chat-send:hover { transform: scale(1.05); }
+.chat-send:active { transform: scale(0.95); }
+.chat-send svg { width: 18px; height: 18px; }
+
+/* Typing indicator */
+.chat-msg.typing {
+  display: flex; gap: 4px;
+  padding: 14px 18px;
+}
+.chat-msg.typing span {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--text3);
+  animation: typing 1.3s infinite;
+}
+.chat-msg.typing span:nth-child(2) { animation-delay: 0.2s; }
+.chat-msg.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.otp-widget {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 16px 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--border2);
+  border-radius: 14px;
+  margin: 4px 0;
+}
+.otp-label {
+  font-size: 12.5px; color: var(--text2); text-align: center;
+}
+.otp-inputs {
+  display: flex; gap: 8px; justify-content: center;
+}
+.otp-digit {
+  width: 42px; height: 50px;
+  border: 2px solid var(--border2);
+  border-radius: 10px;
+  font-size: 22px; font-weight: 700;
+  text-align: center;
+  background: white; color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  caret-color: transparent;
+}
+.otp-digit:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(14,165,233,0.15);
+}
+.otp-btn {
+  background: var(--grad); color: white;
+  border: none; border-radius: 8px;
+  padding: 10px; font-size: 13.5px; font-weight: 600;
+  cursor: pointer; width: 100%;
+  transition: opacity 0.15s;
+}
+.otp-btn:hover { opacity: 0.88; }
+.send-otp-btn {
+  display: flex; align-items: center; gap: 8px; justify-content: center;
+  background: var(--grad); color: white;
+  border: none; border-radius: 10px;
+  padding: 11px 20px; font-size: 13.5px; font-weight: 600;
+  cursor: pointer; margin: 6px 0;
+  transition: opacity 0.15s, transform 0.1s;
+  width: 100%;
+}
+.send-otp-btn:hover { opacity: 0.88; }
+.send-otp-btn:active { transform: scale(0.97); }
+.send-otp-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+/* ──────────────────────────────────────
+   FOOTER
+────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 60px 56px 40px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 60px;
+  margin-top: 40px;
+}
+.footer-left {
+  display: flex; flex-direction: column;
+  gap: 20px;
+  max-width: 420px;
+}
+.footer-brand {
+  display: flex; align-items: center; gap: 14px;
+}
+.footer-brand .nav-logo { width: 44px; height: 44px; font-size: 16px; }
+.footer-brand-name {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--cream);
+}
+.footer-tagline {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+.footer-socials {
+  display: flex; gap: 12px;
+}
+.footer-right {
+  display: flex; flex-direction: column;
+  gap: 14px;
+}
+.footer-heading {
+  font-family: 'Fraunces', serif;
+  font-size: 14px; font-weight: 600;
+  color: var(--gold2);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+.footer-links {
+  display: flex; flex-direction: column;
+  gap: 10px;
+}
+.footer-links a {
+  font-size: 14px;
+  color: var(--text2);
+  text-decoration: none;
+  transition: color .25s;
+  width: fit-content;
+}
+.footer-links a:hover { color: var(--gold2); }
+.footer-bottom {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text3);
+  text-align: center;
+}
+
+/* ──────────────────────────────────────
+   RESPONSIVE
+────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .core-grid { grid-template-columns: 1fr; }
+  .ach-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  nav { padding: 0 22px; height: 64px; }
+  .nav-links { display: none; }
+  .nav-lang { display: none; }
+  .wrap { padding: 0 22px; }
+  .section { padding: 80px 0; }
+  #hero { padding: 100px 0 60px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 50px; }
+  .hero-card { order: -1; max-width: 340px; margin: 0 auto; }
+  .hero-stats { gap: 32px; flex-wrap: wrap; }
+  .info-row { grid-template-columns: 1fr; }
+  .proj-grid { grid-template-columns: 1fr; }
+  .ach-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
+  footer { grid-template-columns: 1fr; padding: 40px 22px 28px; gap: 36px; }
+  .tl-head { flex-direction: column; align-items: flex-start; }
+  .chat-panel { right: 16px; left: 16px; width: auto; bottom: 90px; }
+  .chat-fab { right: 18px; bottom: 18px; }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+<!-- ════════════ NAV ════════════ -->
+<nav>
+  <div style="display:flex;align-items:center;">
+    <a class="nav-brand" href="#">
+      <div class="nav-logo">LQA</div>
+      <span class="nav-name">Le Quoc An</span>
+    </a>
+    <div class="nav-lang-toggle" role="group" aria-label="Language">
+      <button id="navLangVi" type="button" onclick="setLang('vi')">VI</button>
+      <button id="navLangEn" type="button" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about"><span data-lang="en">About</span><span data-lang="vi">Giới thiệu</span></a></li>
+    <li><a href="#experience"><span data-lang="en">Experience</span><span data-lang="vi">Kinh nghiệm</span></a></li>
+    <li><a href="#achievements"><span data-lang="en">Achievements</span><span data-lang="vi">Thành tích</span></a></li>
+    <li><a href="#projects"><span data-lang="en">Projects</span><span data-lang="vi">Dự án</span></a></li>
+    <li><a href="#skills"><span data-lang="en">Skills</span><span data-lang="vi">Kỹ năng</span></a></li>
+    <li><a href="#contact"><span data-lang="en">Contact</span><span data-lang="vi">Liên hệ</span></a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-lang" data-lang="en">🇬🇧 English</span>
+    <span class="nav-lang" data-lang="vi">🇻🇳 Tiếng Việt</span>
+  </div>
+</nav>
+
+<!-- ════════════ HERO ════════════ -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="wrap">
+    <div class="hero-inner">
+
+      <div class="fade">
+        <div class="hero-loc">
+          <span class="dot"></span>
+          <span data-lang="en">Ho Chi Minh City, Vietnam</span><span data-lang="vi">TP. Hồ Chí Minh, Việt Nam</span>
+        </div>
+
+        <h1 class="hero-name">
+          Le Quoc <span class="accent">An</span>
+        </h1>
+
+        <p class="hero-role">
+          <span data-lang="en">AI Engineer</span><span data-lang="vi">Kỹ sư AI</span> <span class="at">@</span> ITR Vietnam
+        </p>
+
+        <p class="hero-desc">
+          <span data-lang="en">Final-year Data Science student at VNU-HCM. Building production-grade AI systems with RAG architectures, LLM agents, and end-to-end ML pipelines.</span>
+          <span data-lang="vi">Sinh viên năm cuối Khoa học Dữ liệu tại VNU-HCM. Xây dựng hệ thống AI production với kiến trúc RAG, LLM agents và pipeline ML end-to-end.</span>
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://cal.com/an-quoc-2zgjub/phong-van" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span data-lang="en">Book a meeting</span><span data-lang="vi">Đặt lịch hẹn</span>
+          </a>
+          <a class="btn-ghost" href="https://drive.google.com/uc?export=download&id=17lWW_cUukt1dOtNs8qbjZSjjOuGjPjtN" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-lang="en">Download CV</span><span data-lang="vi">Tải CV</span>
+          </a>
+        </div>
+
+        <a class="btn-chat" href="#" onclick="openChat(); return false;">
+          <span class="spark">✦</span>
+          <span data-lang="en">Chat with my AI assistant</span><span data-lang="vi">Trò chuyện với trợ lý AI của tôi</span>
+        </a>
+
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">3.57</div>
+            <div class="stat-lbl">GPA / 4.0</div>
+          </div>
+          <div>
+            <div class="stat-num">4<span class="plus">+</span></div>
+            <div class="stat-lbl"><span data-lang="en">AI Projects</span><span data-lang="vi">Dự án AI</span></div>
+          </div>
+          <div>
+            <div class="stat-num">99.7<span class="plus">%</span></div>
+            <div class="stat-lbl"><span data-lang="en">Peak Accuracy</span><span data-lang="vi">Độ chính xác cao nhất</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade">
+        <div class="hero-card">
+          <div class="avatar-wrap">
+            <div class="avatar-ring"></div>
+            <div class="avatar-inner"><img src="/mat_quocan.jpg" alt="Le Quoc An" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+          </div>
+          <div class="hero-card-name">Le Quoc An</div>
+          <div class="hero-card-role"><span data-lang="en">AI Engineer · Data Science</span><span data-lang="vi">Kỹ sư AI · Khoa học Dữ liệu</span></div>
+          <div class="hero-card-loc"><span data-lang="en">📍 Ho Chi Minh City, Vietnam</span><span data-lang="vi">📍 TP. Hồ Chí Minh, Việt Nam</span></div>
+          <div class="social-row">
+            <a class="social-btn" href="https://github.com/quyda2004" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.4 3.6 1 .1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.1-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+            </a>
+            <a class="social-btn" href="https://linkedin.com/in/anquoc071" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3v9zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.75 1.75 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.4.86 3.4 3.86z"/></svg>
+            </a>
+            <a class="social-btn" href="mailto:anquoc071@gmail.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <a class="social-btn" href="tel:+84398055256" aria-label="Phone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ ABOUT ════════════ -->
+<section id="about" class="section">
+  <div class="wrap">
+    <div class="fade">
+      <span class="sec-eyebrow"><span data-lang="en">About me</span><span data-lang="vi">Giới thiệu</span></span>
+    </div>
+    <p class="about-text fade">
+      <span data-lang="en">A <span class="accent">final-year AI Engineer</span> researching ECG signal processing, RAG architectures, and LLM agent systems — building <span class="accent">production-grade AI</span> at ITR Vietnam while completing a <span class="accent">3.57 GPA Data Science degree</span> at VNU-HCM.</span>
+      <span data-lang="vi"><span class="accent">Kỹ sư AI năm cuối</span> nghiên cứu xử lý tín hiệu ECG, kiến trúc RAG và hệ thống LLM agent — xây dựng <span class="accent">AI production</span> tại ITR Vietnam đồng thời hoàn thành <span class="accent">bằng Khoa học Dữ liệu với GPA 3.57</span> tại VNU-HCM.</span>
+    </p>
+
+    <div class="core-grid">
+      <div class="core-card fade">
+        <h3><span data-lang="en">Product Vision</span><span data-lang="vi">Tầm nhìn sản phẩm</span></h3>
+        <p>
+          <span data-lang="en">Research market, analyze competitive advantages and emerging tech to define strategic direction — building AI product roadmaps that create outsized value in research and production.</span>
+          <span data-lang="vi">Nghiên cứu thị trường, phân tích lợi thế cạnh tranh và công nghệ mới nổi để định hướng chiến lược — xây dựng roadmap sản phẩm AI tạo giá trị vượt trội trong nghiên cứu và production.</span>
+        </p>
+      </div>
+      <div class="core-card fade">
+        <h3><span data-lang="en">Engineering Excellence</span><span data-lang="vi">Nền tảng kỹ thuật</span></h3>
+        <p>
+          <span data-lang="en">From custom CNNs to multi-agent orchestration. VLLM serving, gRPC/REST microservices, Docker + Kubernetes — building systems that scale under real-world conditions.</span>
+          <span data-lang="vi">Từ CNN tùy biến đến điều phối multi-agent. VLLM serving, microservice gRPC/REST, Docker + Kubernetes — xây dựng hệ thống scale được trong điều kiện thực tế.</span>
+        </p>
+      </div>
+      <div class="core-card fade">
+        <h3><span data-lang="en">Product Innovation</span><span data-lang="vi">Đổi mới sản phẩm</span></h3>
+        <p>
+          <span data-lang="en">Combining deep knowledge of LLMs, RAG, computer vision, and medical AI to solve real challenges — from atrial fibrillation detection to agentic enterprise platforms.</span>
+          <span data-lang="vi">Kết hợp kiến thức sâu về LLM, RAG, thị giác máy tính và AI y tế để giải quyết bài toán thực — từ phát hiện rung nhĩ đến nền tảng agentic doanh nghiệp.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-card fade">
+        <h3><span data-lang="en">Education</span><span data-lang="vi">Học vấn</span></h3>
+        <div class="edu-item">
+          <div class="edu-name"><span data-lang="en">B.Sc., Data Science</span><span data-lang="vi">Cử nhân Khoa học Dữ liệu</span></div>
+          <div class="edu-sub"><span data-lang="en">Faculty of Mathematics &amp; Computer Science</span><span data-lang="vi">Khoa Toán – Tin học</span></div>
+          <div class="edu-sub"><span data-lang="en">University of Science, VNU-HCM</span><span data-lang="vi">Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM</span></div>
+          <div class="edu-year"><span data-lang="en">2022 – 2026 (Expected)</span><span data-lang="vi">2022 – 2026 (dự kiến)</span></div>
+          <span class="gpa-pill">★ GPA 3.57 / 4.0</span>
+        </div>
+      </div>
+      <div class="info-card fade">
+        <h3><span data-lang="en">Areas of Interest</span><span data-lang="vi">Lĩnh vực quan tâm</span></h3>
+        <ul class="interest-list">
+          <li><span data-lang="en">Agentic AI &amp; Multi-Agent Systems (LangGraph, MCP)</span><span data-lang="vi">Agentic AI &amp; hệ thống Multi-Agent (LangGraph, MCP)</span></li>
+          <li><span data-lang="en">Large Language Models &amp; RAG Architectures</span><span data-lang="vi">Mô hình ngôn ngữ lớn (LLM) &amp; kiến trúc RAG</span></li>
+          <li><span data-lang="en">Medical AI &amp; ECG Signal Processing</span><span data-lang="vi">AI y tế &amp; xử lý tín hiệu ECG</span></li>
+          <li><span data-lang="en">Document AI &amp; OCR (DeepSeek-OCR, Docling)</span><span data-lang="vi">Document AI &amp; OCR (DeepSeek-OCR, Docling)</span></li>
+          <li><span data-lang="en">Computer Vision &amp; Multi-Object Tracking</span><span data-lang="vi">Thị giác máy tính &amp; Multi-Object Tracking</span></li>
+          <li><span data-lang="en">MLOps &amp; Production Model Deployment</span><span data-lang="vi">MLOps &amp; triển khai mô hình production</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ EXPERIENCE ════════════ -->
+<section id="experience" class="section">
+  <div class="wrap">
+    <div class="exp-head fade">
+      <span class="sec-eyebrow"><span data-lang="en">Work experience</span><span data-lang="vi">Kinh nghiệm làm việc</span></span>
+      <h2 class="sec-title"><span data-lang="en">10 months of focused AI engineering — OCR systems, signal processing, and LLM agents</span><span data-lang="vi">10 tháng tập trung vào kỹ thuật AI — hệ thống OCR, xử lý tín hiệu và LLM agents</span></h2>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item fade">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <div>
+              <div class="tl-role"><span data-lang="en">AI Engineer</span><span data-lang="vi">Kỹ sư AI</span></div>
+              <div class="tl-co">ITR Vietnam</div>
+            </div>
+            <span class="tl-badge"><span data-lang="en">Jan 2026 – Present</span><span data-lang="vi">Tháng 1/2026 – nay</span></span>
+          </div>
+          <div class="tl-focus"><span data-lang="en">Research focus: Atrial Fibrillation Detection from ECG Signals</span><span data-lang="vi">Trọng tâm nghiên cứu: Phát hiện rung nhĩ từ tín hiệu ECG</span></div>
+          <div class="tl-desc">
+            <span data-lang="en">Researching and developing medical signal processing methods for cardiac arrhythmia detection. Designing end-to-end pipelines from raw ECG to production-ready classifiers with rigorous noise-robustness validation.</span>
+            <span data-lang="vi">Nghiên cứu và phát triển các phương pháp xử lý tín hiệu y tế cho phát hiện loạn nhịp tim. Thiết kế pipeline end-to-end từ ECG thô đến bộ phân loại sẵn sàng production, kiểm chứng độ bền nhiễu nghiêm ngặt.</span>
+          </div>
+          <ul class="tl-list">
+            <li>
+              <span data-lang="en"><strong>On-device:</strong> Designed a <strong>custom CNN</strong> with ECG signal preprocessing (normalization, baseline wander removal) to detect QRS complexes and extract R-peaks — achieving <strong>99.72% accuracy</strong> on MIT-BIH and <strong>76–99% NSR accuracy</strong> across noise levels from –6dB to 24dB. Developed a <strong>voting-based ensemble</strong> (SVM + XGBoost) for AF detection — <strong>84.3% accuracy</strong> on AFDB and <strong>80%</strong> on MIT-BIH.</span>
+              <span data-lang="vi"><strong>On-device:</strong> Thiết kế <strong>CNN tùy biến</strong> với tiền xử lý ECG (chuẩn hóa, loại bỏ baseline wander) để phát hiện phức bộ QRS và trích R-peaks — đạt <strong>99.72%</strong> trên MIT-BIH và <strong>76–99% NSR accuracy</strong> ở nhiễu –6dB đến 24dB. Phát triển <strong>ensemble voting</strong> (SVM + XGBoost) cho AFib — <strong>84.3%</strong> trên AFDB, <strong>80%</strong> trên MIT-BIH.</span>
+            </li>
+            <li>
+              <span data-lang="en"><strong>On-cloud:</strong> Designed a <strong>24-layer DeepCNN + 2-layer BiLSTM</strong> pipeline for end-to-end AF classification on MIT-BIH — achieving <strong>0.89 F1-score</strong> and passing <strong>AAMI EC57</strong> evaluation with <strong>ESe 90.8%</strong>, <strong>E+P 81.3%</strong>, <strong>DSe 91.0%</strong>.</span>
+              <span data-lang="vi"><strong>On-cloud:</strong> Thiết kế pipeline <strong>DeepCNN 24 lớp + BiLSTM 2 lớp</strong> phân loại AFib end-to-end trên MIT-BIH — đạt <strong>0.89 F1-score</strong> và đạt chuẩn <strong>AAMI EC57</strong> với <strong>ESe 90.8%</strong>, <strong>E+P 81.3%</strong>, <strong>DSe 91.0%</strong>.</span>
+            </li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Custom CNN</span>
+            <span class="tag">DeepCNN + BiLSTM</span>
+            <span class="tag">ECG Processing</span>
+            <span class="tag">AAMI EC57</span>
+            <span class="tag">SVM</span>
+            <span class="tag">XGBoost</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">Signal Processing</span>
+            <span class="tag">Medical AI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item fade">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <div>
+              <div class="tl-role"><span data-lang="en">AI Intern</span><span data-lang="vi">Thực tập sinh AI</span></div>
+              <div class="tl-co">ITR Vietnam</div>
+            </div>
+            <span class="tl-badge"><span data-lang="en">Oct 2025 – Jan 2026 · 4 mo</span><span data-lang="vi">Tháng 10/2025 – 1/2026 · 4 tháng</span></span>
+          </div>
+          <div class="tl-focus"><span data-lang="en">Research focus: RAG, Document AI &amp; LLM Agents</span><span data-lang="vi">Trọng tâm: RAG, Document AI &amp; LLM Agents</span></div>
+          <div class="tl-desc">
+            <span data-lang="en">Built end-to-end document intelligence pipelines for financial PDF extraction, integrating OCR, multi-step LLM reasoning, and parameter-efficient fine-tuning for production deployment.</span>
+            <span data-lang="vi">Xây pipeline document intelligence end-to-end cho trích xuất PDF tài chính, tích hợp OCR, LLM reasoning nhiều bước và fine-tuning tiết kiệm tham số để triển khai production.</span>
+          </div>
+          <ul class="tl-list">
+            <li>
+              <span data-lang="en"><strong>RAG &amp; Document AI:</strong> Built an end-to-end pipeline to crawl and process CafeF financial PDFs; implemented advanced chunking strategies with Ghostscript + DeepSeek-OCR to handle low-quality documents.</span>
+              <span data-lang="vi"><strong>RAG &amp; Document AI:</strong> Xây pipeline end-to-end thu thập và xử lý PDF tài chính từ CafeF; triển khai chiến lược chunking nâng cao với Ghostscript + DeepSeek-OCR để xử lý tài liệu chất lượng thấp.</span>
+            </li>
+            <li>
+              <span data-lang="en"><strong>LLM Agent Workflow:</strong> Developed an automated extraction system using multi-step reasoning and <strong>Chain-of-Thought (CoT)</strong> prompting; benchmarked 4+ LLMs to achieve <strong>98.3% reliability</strong>.</span>
+              <span data-lang="vi"><strong>LLM Agent Workflow:</strong> Phát triển hệ thống trích xuất tự động với reasoning nhiều bước và prompting <strong>Chain-of-Thought (CoT)</strong>; benchmark 4+ LLM để đạt <strong>98.3% độ tin cậy</strong>.</span>
+            </li>
+            <li>
+              <span data-lang="en"><strong>Optimization &amp; Deployment:</strong> Fine-tuned DeepSeek-OCR using <strong>QLoRA</strong>, reducing VRAM by <strong>9.2GB</strong>. Deployed models with VLLM and optimized communication via gRPC / RESTful APIs.</span>
+              <span data-lang="vi"><strong>Tối ưu &amp; triển khai:</strong> Fine-tune DeepSeek-OCR bằng <strong>QLoRA</strong>, giảm <strong>9.2GB VRAM</strong>. Deploy model qua VLLM và tối ưu giao tiếp bằng gRPC / RESTful API.</span>
+            </li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">RAG Pipelines</span>
+            <span class="tag">QLoRA</span>
+            <span class="tag">VLLM</span>
+            <span class="tag">gRPC / REST</span>
+            <span class="tag">DeepSeek-OCR</span>
+            <span class="tag">CoT Prompting</span>
+            <span class="tag">Document AI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item fade">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <div>
+              <div class="tl-role"><span data-lang="en">Independent AI Researcher &amp; Builder</span><span data-lang="vi">Nhà nghiên cứu &amp; xây dựng AI độc lập</span></div>
+              <div class="tl-co"><span data-lang="en">Self-directed projects</span><span data-lang="vi">Dự án tự chủ</span></div>
+            </div>
+            <span class="tl-badge"><span data-lang="en">2024 – Present</span><span data-lang="vi">2024 – nay</span></span>
+          </div>
+          <div class="tl-focus"><span data-lang="en">Building agentic AI systems and full-stack ML applications</span><span data-lang="vi">Xây dựng hệ thống agentic AI và ứng dụng ML full-stack</span></div>
+          <div class="tl-desc">
+            <span data-lang="en">Self-directed research and engineering on agentic platforms, multi-agent orchestration, computer vision, and recommendation systems.</span>
+            <span data-lang="vi">Tự chủ nghiên cứu và phát triển về nền tảng agentic, điều phối multi-agent, thị giác máy tính và hệ thống gợi ý.</span>
+          </div>
+          <ul class="sub-roles">
+            <li>
+              <div class="sub-role-title">Multi-Agent Co-Worker Engine</div>
+              <div class="sub-role-period"><span data-lang="en">Feb 2026</span><span data-lang="vi">Tháng 2/2026</span></div>
+              <div class="sub-role-desc">
+                <span data-lang="en">Multi-agent system (CEO / CHRO / Regional Manager) simulating a corporate environment for leadership development training — LangGraph orchestration with shared AgentState.</span>
+                <span data-lang="vi">Hệ thống multi-agent (CEO / CHRO / Regional Manager) mô phỏng môi trường doanh nghiệp để đào tạo phát triển lãnh đạo — điều phối LangGraph với AgentState dùng chung.</span>
+              </div>
+            </li>
+            <li>
+              <div class="sub-role-title">Agentic AI Court Booking Platform</div>
+              <div class="sub-role-period"><span data-lang="en">May 2026</span><span data-lang="vi">Tháng 5/2026</span></div>
+              <div class="sub-role-desc">
+                <span data-lang="en">Natural language to confirmed booking with Gemini 2.5 Flash. MCP server exposing 6 booking tools, FastAPI microservices, JWT auth, real-time SPA dashboard.</span>
+                <span data-lang="vi">Đặt lịch từ ngôn ngữ tự nhiên với Gemini 2.5 Flash. MCP server expose 6 tool đặt lịch, microservice FastAPI, JWT auth, dashboard SPA real-time.</span>
+              </div>
+            </li>
+          </ul>
+          <div class="tag-row" style="margin-top:18px;">
+            <span class="tag">LangGraph</span>
+            <span class="tag">MCP Protocol</span>
+            <span class="tag">Multi-Agent</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">React / TypeScript</span>
+            <span class="tag">Gemini API</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ ACHIEVEMENTS ════════════ -->
+<section id="achievements" class="section">
+  <div class="wrap">
+    <div class="ach-head fade">
+      <span class="sec-eyebrow"><span data-lang="en">Key achievements</span><span data-lang="vi">Thành tích nổi bật</span></span>
+      <h2 class="sec-title"><span data-lang="en">Numbers that reflect rigor, impact, and engineering depth</span><span data-lang="vi">Những con số phản ánh sự nghiêm túc, tác động và chiều sâu kỹ thuật</span></h2>
+    </div>
+
+    <div class="ach-grid">
+      <div class="ach-card fade">
+        <div class="ach-num">99.72%</div>
+        <div class="ach-title"><span data-lang="en">CNN accuracy on MIT-BIH</span><span data-lang="vi">Độ chính xác CNN trên MIT-BIH</span></div>
+        <div class="ach-desc">
+          <span data-lang="en">Custom CNN for QRS-complex detection and R-peak extraction on the gold-standard MIT-BIH arrhythmia database.</span>
+          <span data-lang="vi">CNN tùy biến cho phát hiện phức bộ QRS và trích R-peak trên bộ dữ liệu chuẩn vàng MIT-BIH arrhythmia.</span>
+        </div>
+      </div>
+      <div class="ach-card fade">
+        <div class="ach-num">98.3%</div>
+        <div class="ach-title"><span data-lang="en">LLM extraction reliability</span><span data-lang="vi">Độ tin cậy trích xuất bằng LLM</span></div>
+        <div class="ach-desc">
+          <span data-lang="en">Achieved through multi-step Chain-of-Thought prompting and benchmarking across 4+ LLM candidates for document intelligence.</span>
+          <span data-lang="vi">Đạt được qua prompting Chain-of-Thought nhiều bước và benchmark 4+ LLM ứng viên cho document intelligence.</span>
+        </div>
+      </div>
+      <div class="ach-card fade">
+        <div class="ach-num">9.2 GB</div>
+        <div class="ach-title"><span data-lang="en">VRAM reduction via QLoRA</span><span data-lang="vi">Giảm VRAM nhờ QLoRA</span></div>
+        <div class="ach-desc">
+          <span data-lang="en">Parameter-efficient fine-tuning of DeepSeek-OCR — enabling deployment on lower-tier GPUs without sacrificing extraction quality.</span>
+          <span data-lang="vi">Fine-tune tiết kiệm tham số DeepSeek-OCR — cho phép deploy trên GPU cấp thấp mà không giảm chất lượng trích xuất.</span>
+        </div>
+      </div>
+      <div class="ach-card fade">
+        <div class="ach-num">84.3%</div>
+        <div class="ach-title"><span data-lang="en">AFib detection on AFDB</span><span data-lang="vi">Phát hiện AFib trên AFDB</span></div>
+        <div class="ach-desc">
+          <span data-lang="en">Voting-based ensemble (SVM + XGBoost) for atrial fibrillation detection on the MIT-BIH AFDB dataset.</span>
+          <span data-lang="vi">Ensemble voting (SVM + XGBoost) cho phát hiện rung nhĩ trên bộ dữ liệu MIT-BIH AFDB.</span>
+        </div>
+      </div>
+      <div class="ach-card fade">
+        <div class="ach-num">4+</div>
+        <div class="ach-title"><span data-lang="en">Production-grade AI projects</span><span data-lang="vi">Dự án AI production</span></div>
+        <div class="ach-desc">
+          <span data-lang="en">From agentic booking platforms to multi-agent corporate simulators and full-stack traffic AI — shipped end-to-end.</span>
+          <span data-lang="vi">Từ nền tảng đặt lịch agentic đến mô phỏng doanh nghiệp multi-agent và AI giao thông full-stack — ship end-to-end.</span>
+        </div>
+      </div>
+      <div class="ach-card fade">
+        <div class="ach-num">3.57</div>
+        <div class="ach-title"><span data-lang="en">GPA at VNU-HCM</span><span data-lang="vi">GPA tại VNU-HCM</span></div>
+        <div class="ach-desc">
+          <span data-lang="en">Data Science track at the Faculty of Mathematics &amp; Computer Science, University of Science, VNU-HCM.</span>
+          <span data-lang="vi">Chuyên ngành Khoa học Dữ liệu, Khoa Toán – Tin học, Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ PROJECTS ════════════ -->
+<section id="projects" class="section">
+  <div class="wrap">
+    <div class="proj-head fade">
+      <span class="sec-eyebrow"><span data-lang="en">Selected projects</span><span data-lang="vi">Dự án tiêu biểu</span></span>
+      <h2 class="sec-title"><span data-lang="en">Production-grade systems — from agentic platforms to computer vision</span><span data-lang="vi">Hệ thống production — từ nền tảng agentic đến thị giác máy tính</span></h2>
+    </div>
+
+    <div class="proj-grid">
+
+      <div class="proj-card fade">
+        <div class="proj-head-row">
+          <div class="proj-name">Portfolio Chatbot &amp; Booking Agent <span style="font-size:0.7em;opacity:0.7">— this very website</span></div>
+          <span class="proj-date"><span data-lang="en">Jul 2026</span><span data-lang="vi">Tháng 7/2026</span></span>
+        </div>
+        <div class="proj-tagline">
+          <span data-lang="en">You're chatting with it right now — production RAG chatbot that also books real meetings on Cal.com. Knowledge base lives in a separate GitHub repo; push updates without redeploying.</span>
+          <span data-lang="vi">Chính chatbot đang chat với bạn — RAG chatbot production kiêm đặt lịch meeting thật qua Cal.com. Knowledge base tách repo GitHub riêng; push update không cần redeploy.</span>
+        </div>
+        <ul class="proj-list">
+          <li>
+            <span data-lang="en">Built an <strong>agentic loop</strong> (Claude Haiku 4.5, max 6 tool rounds) with 11 tools: 6 Cal.com booking + 5 knowledge-fetch. Streams final answer to browser via <strong>SSE</strong>.</span>
+            <span data-lang="vi">Xây <strong>agentic loop</strong> (Claude Haiku 4.5, tối đa 6 vòng tool) với 11 tool: 6 booking Cal.com + 5 knowledge-fetch. Stream câu trả lời cuối về browser qua <strong>SSE</strong>.</span>
+          </li>
+          <li>
+            <span data-lang="en">Anti-abuse booking with <strong>email OTP</strong> (6-digit, 5-min TTL, Gmail SMTP) — server enforces verified-within-120s before allowing <code>create_booking</code>.</span>
+            <span data-lang="vi">Chống lạm dụng booking bằng <strong>OTP email</strong> (6 số, TTL 5 phút, Gmail SMTP) — server enforce phải verify trong 120s mới cho gọi <code>create_booking</code>.</span>
+          </li>
+          <li>
+            <span data-lang="en">Knowledge base fetched from a separate <strong>GitHub repo via raw.githubusercontent.com</strong> with in-memory cache. Reload triggered 3 ways: <strong>GitHub webhook</strong> (HMAC-verified), periodic 15-min refresh, or admin endpoint. <strong>Prompt caching</strong> (<code>cache_control: ephemeral</code>) keeps repeat calls ~10× cheaper.</span>
+            <span data-lang="vi">Knowledge base fetch từ <strong>repo GitHub riêng qua raw.githubusercontent.com</strong>, cache in-memory. Reload 3 tầng: <strong>GitHub webhook</strong> (verify HMAC), refresh nền mỗi 15 phút, hoặc admin endpoint. <strong>Prompt caching</strong> (<code>cache_control: ephemeral</code>) giữ call lặp rẻ hơn ~10×.</span>
+          </li>
+          <li>
+            <span data-lang="en">Deployed as <strong>2 Docker containers via Compose</strong> — nginx (reverse-proxies <code>/api/*</code>, keeps <code>ANTHROPIC_API_KEY</code> server-side, disables buffering for SSE) + FastAPI backend (not port-exposed).</span>
+            <span data-lang="vi">Deploy <strong>2 container Docker Compose</strong> — nginx (reverse proxy <code>/api/*</code>, ẩn <code>ANTHROPIC_API_KEY</code> server-side, tắt buffering cho SSE) + FastAPI backend (không expose port).</span>
+          </li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Anthropic Claude</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Docker Compose</span>
+          <span class="tag">nginx</span>
+          <span class="tag">Cal.com API</span>
+          <span class="tag">SSE Streaming</span>
+          <span class="tag">Prompt Caching</span>
+          <span class="tag">RAG</span>
+          <span class="tag">OTP / Gmail SMTP</span>
+        </div>
+      </div>
+
+      <div class="proj-card fade">
+        <div class="proj-head-row">
+          <div class="proj-name">Agentic AI Court Booking Platform</div>
+          <span class="proj-date"><span data-lang="en">May 2026</span><span data-lang="vi">Tháng 5/2026</span></span>
+        </div>
+        <div class="proj-tagline">
+          <span data-lang="en">AI agentic booking with Gemini 2.5 Flash — natural language to confirmed booking in a single message.</span>
+          <span data-lang="vi">Đặt lịch agentic AI với Gemini 2.5 Flash — từ ngôn ngữ tự nhiên đến booking xác nhận chỉ trong 1 tin nhắn.</span>
+        </div>
+        <ul class="proj-list">
+          <li>
+            <span data-lang="en">Built <strong>MCP server</strong> exposing 6 booking tools, enabling any MCP-compatible AI agent to interact with the platform natively.</span>
+            <span data-lang="vi">Xây <strong>MCP server</strong> expose 6 tool đặt lịch, cho phép mọi AI agent tương thích MCP tương tác native với nền tảng.</span>
+          </li>
+          <li>
+            <span data-lang="en">Architected <strong>microservices</strong> with FastAPI backend, dedicated AI service, and nginx API gateway; containerized via Docker Compose with PostgreSQL and MongoDB.</span>
+            <span data-lang="vi">Thiết kế <strong>microservice</strong> với FastAPI backend, AI service riêng và nginx API gateway; container hóa qua Docker Compose với PostgreSQL và MongoDB.</span>
+          </li>
+          <li>
+            <span data-lang="en">Secured REST API with <strong>JWT auth</strong>, role-based access control, and SPA frontend with real-time slot availability and admin dashboard.</span>
+            <span data-lang="vi">Bảo mật REST API với <strong>JWT auth</strong>, phân quyền theo role và SPA frontend hiển thị slot trống real-time cùng dashboard admin.</span>
+          </li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Gemini 2.5 Flash</span>
+          <span class="tag">MCP Protocol</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Docker</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">MongoDB</span>
+        </div>
+      </div>
+
+      <div class="proj-card fade">
+        <div class="proj-head-row">
+          <div class="proj-name">AI Co-Worker Engine (Multi-Agent)</div>
+          <span class="proj-date"><span data-lang="en">Feb 2026</span><span data-lang="vi">Tháng 2/2026</span></span>
+        </div>
+        <div class="proj-tagline">
+          <span data-lang="en">Virtual AI co-workers simulating a corporate environment for leadership development training.</span>
+          <span data-lang="vi">Đồng nghiệp AI ảo mô phỏng môi trường doanh nghiệp để đào tạo phát triển lãnh đạo.</span>
+        </div>
+        <ul class="proj-list">
+          <li>
+            <span data-lang="en">Built <strong>multi-agent system</strong> (CEO / CHRO / Regional Manager) with persona prompts and hidden constraints for long-horizon coherence.</span>
+            <span data-lang="vi">Xây <strong>hệ multi-agent</strong> (CEO / CHRO / Regional Manager) với persona prompt và ràng buộc ẩn để nhất quán qua nhiều lượt.</span>
+          </li>
+          <li>
+            <span data-lang="en">Orchestrated with <strong>LangGraph</strong>: Supervisor routes requests; Director tracks progress and updates task completion state.</span>
+            <span data-lang="vi">Điều phối bằng <strong>LangGraph</strong>: Supervisor route request; Director theo dõi tiến độ và cập nhật trạng thái hoàn thành task.</span>
+          </li>
+          <li>
+            <span data-lang="en">Implemented shared <strong>AgentState</strong> storing chat history, sentiment, emotional memory, and task progress.</span>
+            <span data-lang="vi">Triển khai <strong>AgentState</strong> dùng chung lưu lịch sử chat, sentiment, trí nhớ cảm xúc và tiến độ task.</span>
+          </li>
+          <li>
+            <span data-lang="en">Integrated simulated business tools (KPI, A/B testing, competency lookup, regional HR data) for data-driven recommendations.</span>
+            <span data-lang="vi">Tích hợp tool kinh doanh mô phỏng (KPI, A/B testing, tra cứu năng lực, HR vùng) cho gợi ý dựa trên dữ liệu.</span>
+          </li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">LangGraph</span>
+          <span class="tag">Multi-Agent</span>
+          <span class="tag">AgentState</span>
+          <span class="tag">LLM Orchestration</span>
+          <span class="tag">Persona Prompts</span>
+        </div>
+      </div>
+
+      <div class="proj-card fade">
+        <div class="proj-head-row">
+          <div class="proj-name">Intelligent Traffic Monitoring System</div>
+          <span class="proj-date"><span data-lang="en">Feb 2026</span><span data-lang="vi">Tháng 2/2026</span></span>
+        </div>
+        <div class="proj-tagline">
+          <span data-lang="en">Full-stack AI traffic platform with real-time detection, multi-object tracking, and an analytics dashboard.</span>
+          <span data-lang="vi">Nền tảng giao thông AI full-stack với phát hiện real-time, multi-object tracking và dashboard phân tích.</span>
+        </div>
+        <ul class="proj-list">
+          <li>
+            <span data-lang="en">Trained <strong>ResNet and CLIP</strong> models for vehicle detection and classification with comprehensive benchmarking.</span>
+            <span data-lang="vi">Train mô hình <strong>ResNet và CLIP</strong> cho phát hiện và phân loại phương tiện, benchmark toàn diện.</span>
+          </li>
+          <li>
+            <span data-lang="en">Integrated <strong>ByteTrack</strong> algorithm for real-time multi-object tracking and vehicle speed measurement.</span>
+            <span data-lang="vi">Tích hợp thuật toán <strong>ByteTrack</strong> cho tracking multi-object real-time và đo tốc độ phương tiện.</span>
+          </li>
+          <li>
+            <span data-lang="en">Built an AI assistant with <strong>LLM + RAG</strong> to answer traffic-condition queries with context-aware responses.</span>
+            <span data-lang="vi">Xây trợ lý AI với <strong>LLM + RAG</strong> để trả lời câu hỏi tình trạng giao thông theo ngữ cảnh.</span>
+          </li>
+          <li>
+            <span data-lang="en">Designed interactive <strong>TypeScript / React</strong> dashboard for traffic-flow visualization and congestion analysis.</span>
+            <span data-lang="vi">Thiết kế dashboard <strong>TypeScript / React</strong> tương tác cho trực quan hóa luồng giao thông và phân tích tắc nghẽn.</span>
+          </li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">ResNet</span>
+          <span class="tag">CLIP</span>
+          <span class="tag">ByteTrack</span>
+          <span class="tag">LLM + RAG</span>
+          <span class="tag">React / TypeScript</span>
+        </div>
+      </div>
+
+      <div class="proj-card fade">
+        <div class="proj-head-row">
+          <div class="proj-name">E-commerce Recommendation System</div>
+          <span class="proj-date"><span data-lang="en">Sep 2025</span><span data-lang="vi">Tháng 9/2025</span></span>
+        </div>
+        <div class="proj-tagline">
+          <span data-lang="en">Hybrid recommendation engine with PhoBERT semantic extraction and a RAG-powered product advisory chatbot.</span>
+          <span data-lang="vi">Engine gợi ý hybrid với trích xuất ngữ nghĩa PhoBERT và chatbot tư vấn sản phẩm dùng RAG.</span>
+        </div>
+        <ul class="proj-list">
+          <li>
+            <span data-lang="en">Designed a hybrid recommender using <strong>PhoBERT</strong> for semantic extraction and Cosine Similarity for product matching.</span>
+            <span data-lang="vi">Thiết kế recommender hybrid dùng <strong>PhoBERT</strong> cho trích xuất ngữ nghĩa và Cosine Similarity cho matching sản phẩm.</span>
+          </li>
+          <li>
+            <span data-lang="en">Integrated a <strong>RAG-based chatbot</strong> (Gemini API) for automated, context-aware product advisory.</span>
+            <span data-lang="vi">Tích hợp <strong>chatbot dựa trên RAG</strong> (Gemini API) cho tư vấn sản phẩm tự động, theo ngữ cảnh.</span>
+          </li>
+          <li>
+            <span data-lang="en">Optimized with <strong>Min-Max Scaling</strong> for price normalization and Weighted Rating formulas.</span>
+            <span data-lang="vi">Tối ưu bằng <strong>Min-Max Scaling</strong> cho chuẩn hóa giá và công thức Weighted Rating.</span>
+          </li>
+          <li>
+            <span data-lang="en">Orchestrated backend with <strong>Flask / FastAPI + MongoDB</strong> for async user activity logging and profile updates.</span>
+            <span data-lang="vi">Điều phối backend bằng <strong>Flask / FastAPI + MongoDB</strong> cho ghi log hoạt động user async và cập nhật profile.</span>
+          </li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">PhoBERT</span>
+          <span class="tag">Gemini API</span>
+          <span class="tag">RAG Chatbot</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">MongoDB</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ SKILLS ════════════ -->
+<section id="skills" class="section">
+  <div class="wrap">
+    <div class="skills-head fade">
+      <span class="sec-eyebrow"><span data-lang="en">Core competencies</span><span data-lang="vi">Năng lực cốt lõi</span></span>
+      <h2 class="sec-title"><span data-lang="en">Core capabilities of a modern AI engineer</span><span data-lang="vi">Năng lực cốt lõi của một kỹ sư AI hiện đại</span></h2>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill-card fade">
+        <h3><span data-lang="en">Generative AI &amp; LLMs</span><span data-lang="vi">Generative AI &amp; LLM</span></h3>
+        <ul class="skill-list">
+          <li>GPT / Llama / Qwen / Gemini</li>
+          <li>RAG Pipelines</li>
+          <li>Prompt Engineering &amp; CoT</li>
+          <li>Function Calling</li>
+          <li>AI Agents</li>
+          <li>Multi-Agent Systems</li>
+        </ul>
+      </div>
+
+      <div class="skill-card fade">
+        <h3><span data-lang="en">AI Orchestration &amp; Protocols</span><span data-lang="vi">Điều phối AI &amp; Protocol</span></h3>
+        <ul class="skill-list">
+          <li>LangChain</li>
+          <li>LangGraph</li>
+          <li>LlamaIndex</li>
+          <li>MCP Protocol</li>
+          <li>A2A Communication</li>
+          <li>Claude Code (CLI)</li>
+        </ul>
+      </div>
+
+      <div class="skill-card fade">
+        <h3><span data-lang="en">ML &amp; Deep Learning</span><span data-lang="vi">ML &amp; Deep Learning</span></h3>
+        <ul class="skill-list">
+          <li>PyTorch</li>
+          <li>TensorFlow</li>
+          <li>Scikit-learn</li>
+          <li>Hugging Face</li>
+          <li>FAISS</li>
+          <li>Ensemble Methods</li>
+        </ul>
+      </div>
+
+      <div class="skill-card fade">
+        <h3><span data-lang="en">Deployment &amp; Infrastructure</span><span data-lang="vi">Triển khai &amp; Hạ tầng</span></h3>
+        <ul class="skill-list">
+          <li>AWS Bedrock / S3</li>
+          <li>Docker &amp; Docker Compose</li>
+          <li>Kubernetes (K8s)</li>
+          <li>VLLM Serving</li>
+          <li>Model Monitoring</li>
+          <li>nginx Gateway</li>
+        </ul>
+      </div>
+
+      <div class="skill-card fade">
+        <h3><span data-lang="en">Backend &amp; Microservices</span><span data-lang="vi">Backend &amp; Microservice</span></h3>
+        <ul class="skill-list">
+          <li>FastAPI / Flask</li>
+          <li>gRPC</li>
+          <li>REST APIs</li>
+          <li>WebSockets</li>
+          <li>API Gateway</li>
+          <li>JWT Auth / RBAC</li>
+        </ul>
+      </div>
+
+      <div class="skill-card fade">
+        <h3><span data-lang="en">Model Optimization</span><span data-lang="vi">Tối ưu mô hình</span></h3>
+        <ul class="skill-list">
+          <li>LoRA / QLoRA</li>
+          <li>GGUF / AWQ</li>
+          <li>Quantization</li>
+          <li>Model Benchmarking</li>
+          <li>VRAM Optimization</li>
+        </ul>
+      </div>
+
+      <div class="skill-card fade">
+        <h3><span data-lang="en">Computer Vision &amp; OCR</span><span data-lang="vi">Thị giác máy tính &amp; OCR</span></h3>
+        <ul class="skill-list">
+          <li>YOLO</li>
+          <li>OpenCV</li>
+          <li>DeepSeek-OCR</li>
+          <li>Tesseract</li>
+          <li>Docling</li>
+          <li>ByteTrack</li>
+        </ul>
+      </div>
+
+      <div class="skill-card fade">
+        <h3><span data-lang="en">Programming &amp; Data</span><span data-lang="vi">Lập trình &amp; Dữ liệu</span></h3>
+        <ul class="skill-list">
+          <li>Python (Advanced)</li>
+          <li>C / C++</li>
+          <li>TypeScript / React</li>
+          <li>PostgreSQL / MySQL</li>
+          <li>MongoDB</li>
+          <li>Git / GitHub</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CONTACT ════════════ -->
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="contact-head fade">
+      <span class="sec-eyebrow"><span data-lang="en">Get in touch</span><span data-lang="vi">Liên hệ</span></span>
+      <h2 class="sec-title"><span data-lang="en">Open to AI Engineer roles, research collaborations, and interesting projects.</span><span data-lang="vi">Cởi mở với vị trí Kỹ sư AI, hợp tác nghiên cứu và các dự án thú vị.</span></h2>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-card featured fade">
+        <div class="contact-title"><span data-lang="en">My AI Assistant</span><span data-lang="vi">Trợ lý AI của tôi</span></div>
+        <div class="contact-desc">
+          <span data-lang="en">Chat with an AI assistant trained on my background, projects, and expertise. Ask about my work, skills, or anything else.</span>
+          <span data-lang="vi">Trò chuyện với trợ lý AI được huấn luyện trên background, dự án và chuyên môn của tôi. Hỏi về công việc, kỹ năng hoặc bất cứ điều gì.</span>
+        </div>
+        <a class="contact-link" href="#" onclick="openChat(); return false;">
+          <span data-lang="en">Start chatting</span><span data-lang="vi">Bắt đầu chat</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <a class="contact-card fade" href="https://cal.com/an-quoc-2zgjub/phong-van" target="_blank" rel="noopener">
+        <div class="contact-title"><span data-lang="en">Book a meeting</span><span data-lang="vi">Đặt lịch hẹn</span></div>
+        <div class="contact-desc">
+          <span data-lang="en">Pick a time on my calendar — interview, collaboration, or a quick chat about AI engineering.</span>
+          <span data-lang="vi">Chọn thời gian trên lịch của tôi — phỏng vấn, hợp tác hoặc trò chuyện nhanh về AI engineering.</span>
+        </div>
+        <span class="contact-link">
+          <span data-lang="en">Open calendar</span><span data-lang="vi">Mở lịch</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+
+      <a class="contact-card fade" href="https://linkedin.com/in/anquoc071" target="_blank" rel="noopener">
+        <div class="contact-title">LinkedIn</div>
+        <div class="contact-desc">
+          <span data-lang="en">Professional profile and detailed work history. Connect with me for opportunities and collaborations.</span>
+          <span data-lang="vi">Hồ sơ chuyên nghiệp và lịch sử công việc chi tiết. Kết nối cho cơ hội và hợp tác.</span>
+        </div>
+        <span class="contact-link">
+          <span data-lang="en">View LinkedIn</span><span data-lang="vi">Xem LinkedIn</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+
+      <a class="contact-card fade" href="https://github.com/quyda2004" target="_blank" rel="noopener">
+        <div class="contact-title">GitHub</div>
+        <div class="contact-desc">
+          <span data-lang="en">Open-source projects and code contributions. See agentic systems, RAG pipelines, and ML experiments.</span>
+          <span data-lang="vi">Dự án mã nguồn mở và đóng góp code. Xem hệ agentic, pipeline RAG và thí nghiệm ML.</span>
+        </div>
+        <span class="contact-link">
+          <span data-lang="en">View GitHub</span><span data-lang="vi">Xem GitHub</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+
+      <a class="contact-card fade" href="mailto:anquoc071@gmail.com">
+        <div class="contact-title">Email</div>
+        <div class="contact-desc">
+          <span data-lang="en">Reach out directly to discuss roles, partnerships, or any AI engineering opportunity.</span>
+          <span data-lang="vi">Liên hệ trực tiếp để thảo luận vị trí, hợp tác hoặc cơ hội về AI engineering.</span>
+        </div>
+        <span class="contact-link">
+          anquoc071@gmail.com
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+
+      <a class="contact-card fade" href="tel:+84398055256">
+        <div class="contact-title"><span data-lang="en">Phone</span><span data-lang="vi">Điện thoại</span></div>
+        <div class="contact-desc">
+          <span data-lang="en">Available for calls during Vietnam business hours (UTC+7). Direct line for urgent matters.</span>
+          <span data-lang="vi">Sẵn sàng nghe máy trong giờ hành chính Việt Nam (UTC+7). Đường dây trực tiếp cho việc gấp.</span>
+        </div>
+        <span class="contact-link">
+          (+84) 398 055 256
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-brand">
+      <div class="nav-logo">LQA</div>
+      <span class="footer-brand-name">Le Quoc An</span>
+    </div>
+    <p class="footer-tagline">
+      <span data-lang="en">AI Engineer · Builder · Data Science student passionate about shipping production-grade AI systems that solve real problems.</span>
+      <span data-lang="vi">Kỹ sư AI · Builder · Sinh viên Khoa học Dữ liệu đam mê ship hệ thống AI production giải quyết bài toán thực tế.</span>
+    </p>
+    <div class="footer-socials">
+      <a class="social-btn" href="https://github.com/quyda2004" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.4 3.6 1 .1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.1-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+      </a>
+      <a class="social-btn" href="https://linkedin.com/in/anquoc071" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3v9zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.75 1.75 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.4.86 3.4 3.86z"/></svg>
+      </a>
+      <a class="social-btn" href="mailto:anquoc071@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="footer-right">
+    <div class="footer-heading"><span data-lang="en">Quick links</span><span data-lang="vi">Liên kết nhanh</span></div>
+    <div class="footer-links">
+      <a href="#about"><span data-lang="en">About</span><span data-lang="vi">Giới thiệu</span></a>
+      <a href="#experience"><span data-lang="en">Experience</span><span data-lang="vi">Kinh nghiệm</span></a>
+      <a href="#achievements"><span data-lang="en">Achievements</span><span data-lang="vi">Thành tích</span></a>
+      <a href="#projects"><span data-lang="en">Projects</span><span data-lang="vi">Dự án</span></a>
+      <a href="#skills"><span data-lang="en">Skills</span><span data-lang="vi">Kỹ năng</span></a>
+      <a href="#contact"><span data-lang="en">Contact</span><span data-lang="vi">Liên hệ</span></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-lang="en">© 2026 Le Quoc An · AI Engineer · Data Science · University of Science, VNU-HCM · All rights reserved.</span>
+    <span data-lang="vi">© 2026 Lê Quốc An · Kỹ sư AI · Khoa học Dữ liệu · ĐH Khoa học Tự nhiên, ĐHQG-HCM · Bảo lưu mọi quyền.</span>
+  </div>
+</footer>
+
+<!-- ════════════ FLOATING CHAT WIDGET ════════════ -->
+<button class="chat-fab" onclick="toggleChat()" aria-label="Open AI assistant">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+  </svg>
+</button>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-title-row">
+      <div class="chat-avatar">LQA</div>
+      <div>
+        <div class="chat-title" id="chatTitle">An's AI Assistant</div>
+        <div class="chat-sub"><span class="live"></span> <span id="chatSub">Trained on Quoc's portfolio</span></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="chat-close" onclick="toggleChat()" aria-label="Close chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="chat-body" id="chatBody">
+  </div>
+  <div class="chat-suggestions">
+    <button class="chat-suggest" onclick="sendSuggestion('Tell me about your AFib detection research')">AFib research</button>
+    <button class="chat-suggest" onclick="sendSuggestion('What is your tech stack?')">Tech stack</button>
+    <button class="chat-suggest" onclick="sendSuggestion('Are you available for hire?')">Hiring</button>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendMessage()">
+    <button class="chat-send" onclick="sendMessage()" aria-label="Send">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+// ── Fade-in observer ──
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('in');
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -48px 0px' });
+document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+['core-grid','proj-grid','skills-grid','contact-grid','ach-grid'].forEach(cls => {
+  document.querySelectorAll(`.${cls} > *`).forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.07) + 's';
+  });
+});
+
+// ── Active nav on scroll ──
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const scrollSpy = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+      });
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach(s => scrollSpy.observe(s));
+
+// ════════════ CHAT ════════════
+
+const CONFIG = {
+  endpoint: '/api/chat',
+};
+
+// ── i18n ──
+const i18n = {
+  en: {
+    title:       "An's AI Assistant",
+    sub:         "Trained on Quoc's portfolio",
+    greeting:    "Hi! 👋 I'm An's AI assistant. Ask me anything about his projects, experience, or skills.",
+    placeholder: 'Ask me anything...',
+    clearBtn:    'Clear',
+    errorMsg:    'Something went wrong. Please try again.',
+    s1: 'AFib research',      s1q: 'Tell me about your AFib detection research',
+    s2: 'Tech stack',         s2q: 'What is your tech stack?',
+    s3: 'Available for hire?',s3q: 'Are you available for hire?',
+  },
+  vi: {
+    title:       'Trợ lý AI của An',
+    sub:         'Được huấn luyện trên portfolio của Quốc',
+    greeting:    'Xin chào! 👋 Tôi là trợ lý AI của An. Hỏi tôi bất cứ điều gì về dự án, kinh nghiệm hay kỹ năng của An nhé.',
+    placeholder: 'Hỏi tôi bất cứ điều gì...',
+    clearBtn:    'Xóa chat',
+    errorMsg:    'Có lỗi xảy ra. Vui lòng thử lại.',
+    s1: 'Nghiên cứu AFib',    s1q: 'Kể về nghiên cứu phát hiện rung nhĩ của bạn',
+    s2: 'Tech stack',         s2q: 'Tech stack của bạn là gì?',
+    s3: 'Đang tìm việc?',     s3q: 'Bạn có đang tìm việc không?',
+  },
+};
+
+let currentLang = 'en';
+let chatHistory = [];
+let isLoading   = false;
+const STORAGE_KEY = 'portfolio_chat_history';
+
+// ── localStorage helpers ──
+function loadHistory() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+  catch { return []; }
+}
+function saveHistory() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(chatHistory));
+}
+
+// ── DOM helpers ──
+function renderMsg(div, role, text) {
+  if (role === 'user') {
+    div.textContent = text;
+  } else {
+    div.innerHTML = marked.parse(text);
+  }
+}
+function appendBubble(role, text) {
+  if (!text || !text.trim()) return null;
+  const body = document.getElementById('chatBody');
+  const div  = document.createElement('div');
+  div.className = 'chat-msg ' + (role === 'user' ? 'user' : 'bot');
+  renderMsg(div, role, text);
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+  return div;
+}
+
+// ── initChat ──
+function initChat() {
+  chatHistory = loadHistory();
+  const body = document.getElementById('chatBody');
+  body.innerHTML = '';
+  chatHistory.forEach(m => appendBubble(m.role, m.content));
+}
+
+// ── clearChat ──
+function clearChat() {
+  chatHistory = [];
+  localStorage.removeItem(STORAGE_KEY);
+  const body = document.getElementById('chatBody');
+  body.innerHTML = '';
+}
+
+// ── callAI — gọi backend proxy, key ẩn server-side ──
+async function callAI(messages) {
+  const resp = await fetch(CONFIG.endpoint, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ messages: messages.slice(-10) }),
+  });
+  if (!resp.ok) {
+    const e = await resp.json().catch(() => ({}));
+    throw new Error(e?.detail || `HTTP ${resp.status}`);
+  }
+  return resp.body;
+}
+
+// ── sendMessage ──
+async function sendMessage() {
+  if (isLoading) return;
+  const input   = document.getElementById('chatInput');
+  const body    = document.getElementById('chatBody');
+  const sendBtn = document.querySelector('.chat-send');
+  const text    = input.value.trim();
+  if (!text) return;
+
+  input.value    = '';
+  input.disabled = true;
+  sendBtn.disabled = true;
+  isLoading = true;
+
+  chatHistory.push({ role: 'user', content: text });
+  saveHistory();
+  appendBubble('user', text);
+
+  // typing indicator
+  const typing = document.createElement('div');
+  typing.className = 'chat-msg bot typing';
+  typing.innerHTML = '<span></span><span></span><span></span>';
+  body.appendChild(typing);
+  body.scrollTop = body.scrollHeight;
+
+  try {
+    const stream  = await callAI(chatHistory);
+    typing.remove();
+
+    const botDiv  = document.createElement('div');
+    botDiv.className = 'chat-msg bot';
+    body.appendChild(botDiv);
+
+    const reader  = stream.getReader();
+    const decoder = new TextDecoder();
+    let fullText  = '';
+    let buf       = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop();
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        const data = line.slice(6);
+        if (data === '[DONE]') break;
+        try {
+          const chunk = JSON.parse(data);
+          if (chunk.type === 'content_block_delta') {
+            const delta = chunk.delta?.text || '';
+            fullText += delta;
+            botDiv.innerHTML = marked.parse(stripMarkers(fullText));
+            body.scrollTop = body.scrollHeight;
+          }
+        } catch {}
+      }
+    }
+
+    const cleaned = stripMarkers(fullText);
+    if (!cleaned.trim()) {
+      botDiv.remove();
+    } else {
+      chatHistory.push({ role: 'assistant', content: cleaned });
+      saveHistory();
+      maybeShowSendOtpButton(fullText);
+      maybeShowOtpWidget(fullText);
+    }
+
+  } catch (err) {
+    typing.remove();
+    const e = document.createElement('div');
+    e.className   = 'chat-msg bot';
+    e.textContent = i18n[currentLang].errorMsg;
+    body.appendChild(e);
+    chatHistory.pop();
+  } finally {
+    input.disabled   = false;
+    sendBtn.disabled = false;
+    input.focus();
+    isLoading = false;
+    body.scrollTop = body.scrollHeight;
+  }
+}
+
+function sendSuggestion(text) {
+  document.getElementById('chatInput').value = text;
+  sendMessage();
+}
+
+// ── Marker helpers ──
+// Backend prompt yêu cầu LLM output marker HTML comment:
+//   <!--WIDGET:SEND_OTP email="..."-->   → hiện nút Gửi mã
+//   <!--WIDGET:INPUT_OTP-->              → hiện widget nhập 6 số
+// Marker vô hình với user (HTML comment không render), nhưng cần strip khỏi
+// chatHistory + tránh gửi lại về LLM ở turn sau.
+function stripMarkers(text) {
+  return text.replace(/<!--WIDGET:[^>]*-->/g, '').trim();
+}
+
+// ── Gửi Mã Button ──
+function maybeShowSendOtpButton(text) {
+  const marker = text.match(/<!--WIDGET:SEND_OTP\s+email="([^"]+)"-->/);
+  if (!marker) return;
+  showSendOtpButton(marker[1].trim().toLowerCase());
+}
+
+function showSendOtpButton(email) {
+  document.getElementById('sendOtpBtn')?.remove();
+  document.getElementById('otpWidget')?.remove();
+  const body = document.getElementById('chatBody');
+  const btn = document.createElement('button');
+  btn.id = 'sendOtpBtn';
+  btn.className = 'send-otp-btn';
+  btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Gửi mã xác nhận`;
+  btn.onclick = () => sendOtpDirect(email);
+  body.appendChild(btn);
+  body.scrollTop = body.scrollHeight;
+}
+
+async function sendOtpDirect(email) {
+  const btn = document.getElementById('sendOtpBtn');
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Đang gửi...'; }
+  try {
+    const res  = await fetch('/api/send-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    });
+    const data = await res.json();
+    btn?.remove();
+    if (data.success) {
+      showOtpWidget();
+    } else {
+      const body = document.getElementById('chatBody');
+      const err = document.createElement('div');
+      err.className = 'chat-msg bot';
+      err.textContent = data.error || 'Không thể gửi mã. Vui lòng thử lại.';
+      body.appendChild(err);
+      body.scrollTop = body.scrollHeight;
+    }
+  } catch {
+    if (btn) { btn.disabled = false; btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Gửi mã xác nhận`; }
+  }
+}
+
+// ── OTP Widget ──
+function maybeShowOtpWidget(text) {
+  if (/<!--WIDGET:INPUT_OTP-->/.test(text)) showOtpWidget();
+}
+
+function showOtpWidget() {
+  const existing = document.getElementById('otpWidget');
+  if (existing) existing.remove();
+  const body = document.getElementById('chatBody');
+  const w = document.createElement('div');
+  w.className = 'otp-widget'; w.id = 'otpWidget';
+  w.innerHTML = `
+    <div class="otp-label">Nhập mã 6 số từ email của bạn</div>
+    <div class="otp-inputs">
+      ${[1,2,3,4,5,6].map(i => `<input class="otp-digit" id="od${i}" maxlength="1" type="text" inputmode="numeric">`).join('')}
+    </div>
+    <button class="otp-btn" onclick="submitOtp()">Xác nhận mã</button>`;
+  body.appendChild(w);
+  body.scrollTop = body.scrollHeight;
+  setTimeout(() => document.getElementById('od1')?.focus(), 80);
+
+  for (let i = 1; i <= 6; i++) {
+    const inp = document.getElementById(`od${i}`);
+    inp.addEventListener('focus', () => inp.select());
+    inp.addEventListener('input', () => {
+      inp.value = inp.value.replace(/\D/g, '').slice(-1);
+      if (inp.value && i < 6) document.getElementById(`od${i+1}`).focus();
+    });
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Backspace') {
+        e.preventDefault();
+        if (inp.value) {
+          inp.value = '';
+        } else if (i > 1) {
+          const prev = document.getElementById(`od${i-1}`);
+          prev.value = '';
+          prev.focus();
+        }
+      } else if (e.key === 'ArrowLeft' && i > 1) {
+        document.getElementById(`od${i-1}`).focus();
+      } else if (e.key === 'ArrowRight' && i < 6) {
+        document.getElementById(`od${i+1}`).focus();
+      }
+    });
+    inp.addEventListener('paste', e => {
+      e.preventDefault();
+      const digits = (e.clipboardData.getData('text').replace(/\D/g, '')).slice(0, 6);
+      digits.split('').forEach((d, idx) => {
+        const el = document.getElementById(`od${idx+1}`);
+        if (el) el.value = d;
+      });
+      const last = document.getElementById(`od${Math.min(digits.length, 6)}`);
+      if (last) last.focus();
+    });
+  }
+}
+
+function submitOtp() {
+  const digits = [1,2,3,4,5,6].map(i => document.getElementById(`od${i}`)?.value || '');
+  if (digits.some(d => !d)) return;
+  const code = digits.join('');
+  document.getElementById('otpWidget')?.remove();
+  document.getElementById('chatInput').value = code;
+  sendMessage();
+}
+
+// ── applyLang — hook cho language toggle ──
+const LANG_STORAGE_KEY = 'portfolio_chat_lang';
+
+function applyLang(lang) {
+  currentLang = lang || currentLang;
+  try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch {}
+  const t = i18n[currentLang];
+
+  // ── Toàn bộ portfolio: toggle body class → CSS ẩn/hiện spans data-lang ──
+  document.body.classList.toggle('lang-vi', currentLang === 'vi');
+
+  // ── Chatbot texts (không có data-lang span) ──
+  const title    = document.getElementById('chatTitle');
+  const sub      = document.getElementById('chatSub');
+  const input    = document.getElementById('chatInput');
+  const clearBtn = document.getElementById('chatClearBtn');
+  if (title)    title.textContent = t.title;
+  if (sub)      sub.textContent   = t.sub;
+  if (input)    input.placeholder = t.placeholder;
+  if (clearBtn) clearBtn.textContent = t.clearBtn;
+
+  const suggests = document.querySelectorAll('.chat-suggest');
+  if (suggests.length >= 3) {
+    suggests[0].textContent = t.s1; suggests[0].onclick = () => sendSuggestion(t.s1q);
+    suggests[1].textContent = t.s2; suggests[1].onclick = () => sendSuggestion(t.s2q);
+    suggests[2].textContent = t.s3; suggests[2].onclick = () => sendSuggestion(t.s3q);
+  }
+
+  // ── Highlight nút VI/EN trong navbar ──
+  document.getElementById('navLangVi')?.classList.toggle('active', currentLang === 'vi');
+  document.getElementById('navLangEn')?.classList.toggle('active', currentLang === 'en');
+
+  // ── Greeting bubble — chỉ đổi khi user chưa gửi tin nào ──
+  const hasUserMsg = chatHistory.some(m => m.role === 'user');
+  if (!hasUserMsg) {
+    const body = document.getElementById('chatBody');
+    if (body) {
+      body.innerHTML = '';
+      const div = document.createElement('div');
+      div.className = 'chat-msg bot';
+      div.innerHTML = marked.parse(t.greeting);
+      body.appendChild(div);
+    }
+  }
+}
+
+// Alias public — dùng cho nút navbar (cùng behavior với applyLang)
+function setLang(lang) { applyLang(lang); }
+
+function toggleChat() {
+  document.getElementById('chatPanel').classList.toggle('open');
+}
+function openChat() {
+  const p = document.getElementById('chatPanel');
+  if (!p.classList.contains('open')) p.classList.add('open');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initChat();
+  let saved = 'en';
+  try { saved = localStorage.getItem(LANG_STORAGE_KEY) || 'en'; } catch {}
+  applyLang(saved);
+});
+</script>
+</body>
+</html>

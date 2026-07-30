@@ -1,0 +1,15 @@
+venv/
+venv_new/
+__pycache__/
+*.pyc
+*.pyo
+.env
+.git/
+.gitignore
+.claude/
+*.md
+CV_LeQuocAn_AI.pdf
+build-push.ps1
+2.png
+image.png
+portfolio_lequocan_backup_en.html
